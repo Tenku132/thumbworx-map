@@ -22,27 +22,17 @@ export function AppSidebarHeader({
 }: {
     breadcrumbs?: BreadcrumbItemType[];
 }) {
-    const [theme, setTheme] = useState<Theme>('light');
+    // ✅ Initialize state directly (lint-safe)
+    const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
-    // Initialize theme on mount
+    // ✅ Sync DOM + storage when theme changes
     useEffect(() => {
-        const initialTheme = getInitialTheme();
-        setTheme(initialTheme);
-        document.documentElement.classList.toggle(
-            'dark',
-            initialTheme === 'dark'
-        );
-    }, []);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        localStorage.setItem('theme', theme);
+    }, [theme]);
 
     const toggleTheme = () => {
-        const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
-        setTheme(nextTheme);
-
-        document.documentElement.classList.toggle(
-            'dark',
-            nextTheme === 'dark'
-        );
-        localStorage.setItem('theme', nextTheme);
+        setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
     };
 
     return (

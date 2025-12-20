@@ -6,7 +6,6 @@ interface RoutesTableProps {
   selectedRouteId?: number | null;
   onSelect?: (id: number) => void;
   onEdit: (route: MapRoute) => void;
-  onDelete: (id: number) => void;
   onBulkDelete: (ids: number[]) => void;
 }
 
@@ -15,7 +14,6 @@ const RoutesTable: React.FC<RoutesTableProps> = ({
   selectedRouteId,
   onSelect,
   onEdit,
-  onDelete,
   onBulkDelete,
 }) => {
   const [selected, setSelected] = useState<number[]>([]);
@@ -98,7 +96,7 @@ const RoutesTable: React.FC<RoutesTableProps> = ({
                   : '—'}
               </td>
 
-              <td className="p-2 border space-x-2">
+              <td className="p-2 border">
                 <button
                   disabled={selected.length > 0}
                   onClick={(e) => {

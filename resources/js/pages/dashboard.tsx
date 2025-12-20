@@ -117,7 +117,6 @@ export default function Dashboard() {
                     selectedRouteId={selectedRouteId}
                     onSelect={selectRoute}
                     onEdit={(route) => setEditingRoute(route)}
-                    onDelete={handleDeleteRoute}
                     onBulkDelete={handleBulkDelete}
                 />
 
