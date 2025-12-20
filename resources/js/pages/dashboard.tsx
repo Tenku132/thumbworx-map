@@ -3,27 +3,26 @@ import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import Map from '@/components/Map';
 import RouteForm from '@/components/RouteForm';
+import RoutesTable from '@/components/RoutesTable';
 import { dashboard } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 import axios from 'axios';
-import RoutesTable from '@/components/RoutesTable';
-
 import { MapRoute } from '@/types/map-route';
-
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: dashboard().url },
 ];
 
 export default function Dashboard() {
-    const selectRoute = (id: number | null) => {
-    setSelectedRouteId(id);
-    };
     const [routes, setRoutes] = useState<MapRoute[]>([]);
     const [loading, setLoading] = useState(true);
 
     const [editingRoute, setEditingRoute] = useState<MapRoute | null>(null);
     const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
+
+    const selectRoute = (id: number | null) => {
+        setSelectedRouteId(id);
+    };
 
     // Fetch routes
     const fetchRoutes = async () => {
@@ -66,23 +65,13 @@ export default function Dashboard() {
         );
 
         setEditingRoute(null);
-        selectRoute(data.id);
-    };
-
-    // DELETE
-    const handleDeleteRoute = async (id: number) => {
-        await axios.delete(`/map-routes/${id}`);
-
-        setRoutes((prev) => prev.filter((r) => r.id !== id));
-
-        if (selectedRouteId === id) {
-            selectRoute(null);
-        }
+        setSelectedRouteId(data.id);
     };
 
     // BULK DELETE
     const handleBulkDelete = async (ids: number[]) => {
         await axios.post('/map-routes/bulk-delete', { ids });
+
         setRoutes((prev) => prev.filter((r) => !ids.includes(r.id)));
         setSelectedRouteId(null);
     };
@@ -92,7 +81,6 @@ export default function Dashboard() {
             <Head title="Dashboard" />
 
             <div className="flex h-full flex-col gap-4 overflow-x-auto rounded-xl p-4">
-
                 {/* Route form (Add / Edit) */}
                 <RouteForm
                     onSubmit={editingRoute ? handleUpdateRoute : handleAddRoute}
@@ -104,7 +92,6 @@ export default function Dashboard() {
 
                 {/* Map */}
                 <div className="relative h-[60vh] flex-shrink-0 overflow-hidden rounded-xl">
-
                     <Map
                         routes={routes}
                         selectedRouteId={selectedRouteId}
