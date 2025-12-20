@@ -1,5 +1,11 @@
 # Direction Map Web Application
 
+![Laravel](https://img.shields.io/badge/Laravel-12-red)
+![React](https://img.shields.io/badge/React-18-blue)
+![Inertia](https://img.shields.io/badge/Inertia.js-enabled-purple)
+![Leaflet](https://img.shields.io/badge/Leaflet-OpenStreetMap-green)
+![License](https://img.shields.io/badge/License-Educational-lightgrey)
+
 ## Overview
 The Direction Map Web Application is a web-based system built with Laravel 12 and React that allows authenticated users to create, visualize, and manage routes between locations using OpenStreetMap.
 
